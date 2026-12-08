@@ -1,5 +1,4 @@
-import { db } from "../../config/db.ts";
-
+import { db } from '../../config/db.ts';
 export interface Train {
   _id: string;
   name: string;
@@ -8,10 +7,10 @@ export interface Train {
   destination: string;
   departureTime: string;
   arrivalTime: string;
-  timezone: "Asia/Dhaka";
+  timezone: 'Asia/Dhaka';
   fare: {
     amountMinor: number;
-    currency: "BDT";
+    currency: 'BDT';
   };
   capacity: 100;
   confirmedCount: number;
@@ -20,17 +19,15 @@ export interface Train {
   createdAt: string;
   updatedAt: string;
 }
-
 /** Fields a staff client may supply when creating a train. */
 export type NewTrain = Pick<
   Train,
-  | "name"
-  | "number"
-  | "origin"
-  | "destination"
-  | "departureTime"
-  | "arrivalTime"
-  | "fare"
+  | 'name'
+  | 'number'
+  | 'origin'
+  | 'destination'
+  | 'departureTime'
+  | 'arrivalTime'
+  | 'fare'
 >;
-
-export const trainCollection = db.collection<Train>("trains");
+export const trainCollection = db.collection<Train>('trains');
