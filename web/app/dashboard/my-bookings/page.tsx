@@ -2,9 +2,9 @@ import type { Metadata } from "next"
 
 import { DashboardPageHeader } from "@/components/dashboard/page-header"
 import {
-  PassengerBookings,
-  type PassengerBookingRow,
-} from "@/components/dashboard/passenger-bookings"
+  BookingsTable,
+  type BookingRow,
+} from "@/components/dashboard/bookings-table"
 import { normalizeBooking, type BookingDetail } from "@/lib/bookings"
 import { fetchApi, requireRole } from "@/lib/session"
 import { loadTrains } from "@/lib/train-data"
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic"
 
 async function loadPassengerBookings(): Promise<{
-  bookings: PassengerBookingRow[]
+  bookings: BookingRow[]
   error: string | null
 }> {
   try {
@@ -80,7 +80,7 @@ export default async function MyBookingsPage() {
         description="Your bookings on this account, with the booking reference, train details, passenger names, total paid, and status."
       />
 
-      <PassengerBookings bookings={bookings} error={error} />
+      <BookingsTable bookings={bookings} error={error} />
     </div>
   )
 }

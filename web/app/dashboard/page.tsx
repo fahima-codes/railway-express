@@ -41,8 +41,8 @@ const cards: {
     href: "/dashboard/bookings",
     title: "Bookings",
     description:
-      "Browse every booking in the system. Staff can review booking data without changing it.",
-    status: "Page coming later",
+      "Review every booking across the system. Booking records are read-only.",
+    status: "Available now",
     icon: Ticket,
     roles: ["OPERATOR", "ADMIN"],
   },
@@ -50,8 +50,8 @@ const cards: {
     href: "/dashboard/trains",
     title: "Trains",
     description:
-      "Create trains and update schedules and fares. Capacity stays fixed at 100.",
-    status: "Page coming later",
+      "Browse trains and create new services. Capacity stays fixed at 100.",
+    status: "Creation available",
     icon: TrainFront,
     roles: ["OPERATOR", "ADMIN"],
   },
@@ -69,6 +69,7 @@ const cards: {
 export default async function DashboardPage() {
   const user = await getServerSession()
   const isStaff = user ? isStaffRole(user.role) : false
+  const isAdmin = user?.role === "ADMIN"
   const visibleCards = cards.filter((card) =>
     user ? card.roles.includes(user.role) : false
   )
@@ -80,14 +81,22 @@ export default async function DashboardPage() {
     <div className="mx-auto max-w-6xl">
       <div className="max-w-2xl">
         <p className="text-xs font-semibold tracking-[0.18em] text-navy/70 uppercase">
-          {isStaff ? "Staff console" : "Passenger account"}
+          {isAdmin
+            ? "Admin console"
+            : isStaff
+              ? "Staff console"
+              : "Passenger account"}
         </p>
         <h1 className="mt-2 font-heading text-3xl font-semibold tracking-[-0.035em] text-navy md:text-4xl">
-          Dashboard
+          {isAdmin
+            ? "Admin dashboard"
+            : isStaff
+              ? "Staff dashboard"
+              : "Dashboard"}
         </h1>
         <p className="mt-3 text-sm leading-6 text-navy/65">
           {isStaff
-            ? "A live snapshot of tickets, revenue, and bookings across the network, plus shortcuts to the areas your role can open."
+            ? "A live snapshot of tickets, revenue, and bookings across the network, with shortcuts to the areas your role can open."
             : "Your Railway Express account. Open your bookings to review trips on this account."}
         </p>
       </div>

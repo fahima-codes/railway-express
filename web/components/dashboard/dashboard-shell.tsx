@@ -181,7 +181,9 @@ export function DashboardShell({
               <span className="block truncate text-[0.7rem] text-white/65">
                 {user.role === "PASSENGER"
                   ? "Passenger account"
-                  : "Staff console"}
+                  : user.role === "ADMIN"
+                    ? "Admin console"
+                    : "Staff console"}
               </span>
             </span>
           </Link>

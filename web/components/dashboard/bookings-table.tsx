@@ -16,7 +16,7 @@ import {
 import { formatFare, type TrainListItem } from "@/lib/trains"
 import { cn } from "@/lib/utils"
 
-export type PassengerBookingRow = {
+export type BookingRow = {
   booking: BookingDetail
   train: TrainListItem | null
 }
@@ -45,12 +45,14 @@ function statusClasses(status: BookingStatus) {
   }
 }
 
-export function PassengerBookings({
+export function BookingsTable({
   bookings,
   error,
+  emptyMessage = "Bookings for this account will appear here.",
 }: {
-  bookings: PassengerBookingRow[]
+  bookings: BookingRow[]
   error: string | null
+  emptyMessage?: string
 }) {
   if (error) {
     return (
@@ -74,7 +76,7 @@ export function PassengerBookings({
           No bookings found.
         </h2>
         <p className="mt-2 max-w-sm text-sm leading-6 text-navy/65">
-          Bookings made with this account will appear here.
+          {emptyMessage}
         </p>
       </div>
     )

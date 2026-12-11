@@ -28,6 +28,20 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Grant the first Admin role
+
+1. Create the account through the normal sign-up page.
+2. From the `api/` directory, with its `.env` configured, run:
+
+   ```bash
+   npm run admin:promote -- account@example.com
+   ```
+
+This one-time local command promotes the matching registered account in MongoDB.
+It does not create or expose a password, and there is no public bootstrap endpoint.
+Sign in at http://localhost:3000/sign-in with the account's existing password;
+the account will have Admin dashboard access.
+
 ## How the two talk
 
 The web app rewrites `/api/*` to `API_URL` (default `http://localhost:5000`), so the browser only ever talks to port 3000. That keeps Better Auth cookies same-origin, and is why `BETTER_AUTH_URL` is the web origin (`http://localhost:3000`).
